@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css"> 
+
+
+
+</head>
+<body style="background-color:#f9fafb">
+      {{> navheader}}
+      
+      <div style="font-weight:400;display:flex;align-items:center;justify-content:center">
+
+        <div style="width:80%">
+
+            <div style="margin-top:50px">
+                <span style="font-size:30px;">
+                    Reserve a Seat
+                </span>
+
+                <br>
+               
+                <span style="font-size:400;font-weight:22px;color:#94a6b8">
+                    Follow the steps below to book your lab seat.
+                </span>
+
+                <div>
+
+                    <div class="d-flex align-items-center justify-content-start gap-0 mt-3">
+                        <!-- Step 1 -->
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle step-circle text-white d-flex align-items-center justify-content-center fw-bold"
+                                style="width:32px; height:32px; background:#0000b3; font-size:14px;">1</div>
+                            <span class="fw-medium" style="font-size:14px;">Date</span>
+                        </div>
+
+                        <!-- Line -->
+                        <div style="width:60px; height:2px; background:#dee2e6; margin: 0 8px;"></div>
+
+                        <!-- Step 2 -->
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle step-circle  d-flex align-items-center justify-content-center fw-bold"
+                                style="width:32px; height:32px; background:#f1f3f5; font-size:14px;">2</div>
+                            <span class="text-muted" style="font-size:14px;">Time</span>
+                        </div>
+
+                        <!-- Line -->
+                        <div style="width:60px; height:2px; background:#dee2e6; margin: 0 8px;"></div>
+
+                        <!-- Step 3 -->
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle step-circle  d-flex align-items-center justify-content-center fw-bold"
+                                style="width:32px; height:32px; background:#f1f3f5; font-size:14px;">3</div>
+                            <span class="text-muted" style="font-size:14px;">Lab</span>
+                        </div>
+
+                        <!-- Line -->
+                        <div style="width:60px; height:2px; background:#dee2e6; margin: 0 8px;"></div>
+
+                        <!-- Step 4 -->
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle step-circle  d-flex align-items-center justify-content-center fw-bold"
+                                style="width:32px; height:32px; background:#f1f3f5; font-size:14px;">4</div>
+                            <span class="text-muted" style="font-size:14px;">Seat</span>
+                        </div>
+
+                        <!-- Line -->
+                        <div style="width:60px; height:2px; background:#dee2e6; margin: 0 8px;"></div>
+
+                        <!-- Step 5 -->
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle step-circle d-flex align-items-center justify-content-center fw-bold"
+                                style="width:32px; height:32px; background:#f1f3f5; font-size:14px;">5</div>
+                            <span class="text-muted" style="font-size:14px;">Confirm</span>
+                        </div>
+                    </div>
+
+                    {{!-- <div class="mt-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#0000b3" class="bi bi-calendar-week" viewBox="0 0 16 16">
+                            <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-5 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
+                            <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+                        </svg>
+
+                        <span style="font-size:23px;margin-left:10px;padding-top:15px">
+                            Select a Date
+                        </span>
+
+                        <div>
+                            <div style="display:flex;justify-content:start;align-items:center" class="mt-3">
+                                {{#each next7Days}}
+                                    <div class="card me-3 date-card" style="width:7rem;cursor:pointer">
+                                        <div class="m-2" style='display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px'>
+                                            <div style="color:#94a6b8">{{this.weekday}}</div>
+                                            <div style="font-size:20px;font-weight:bold">{{this.day}}</div>
+                                            <div style="color:#94a6b8">{{this.month}}</div>
+                                        </div>
+                                    </div>
+                                {{/each}}
+                            </div>
+
+                            <div style="width:100%;display:flex;flex-direction:row; margin-top:25px">
+                                <div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                                    </svg>
+                                    Back
+                                </div>
+
+                                <div style="margin-left:735px">
+                                    <button type='button' class='btn' style='background-color:#0000b3;color:white'>
+                                        Continue
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div> --}}
+
+                    <div id="step-content" class="mt-4"></div>
+
+                    <div style="display:flex; margin-top:25px;">
+                        <button type="button" id="backBtn" class="btn btn-outline-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                            </svg>
+                            <span style="margin-left: 10px'">
+                                Back
+                            </span>
+                            
+                        </button>
+                        <button type="button" id="continueBtn" class="btn" style="background-color:#0000b3;color:white;margin-left:725px">Continue</button>
+                    </div>
+
+                </div>
+            </div>
+           
+        </div>
+        
+      </div>
+
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script>
+
+  
+       // all collected data
+        const formData = {
+            date: null,
+            time_from: null,
+            time_to: null,
+            lab:  null,
+            seat: null,
+            display:null
+        };
+
+        let currentStep = 1;
+
+
+        var timeSlots = {
+            morning: [
+                { time: '7:30AM', isDisabled: false, isTaken: false },
+                { time: '8:00AM', isDisabled: false, isTaken: false },
+                { time: '8:30AM', isDisabled: false, isTaken: false },
+                { time: '9:00AM', isDisabled: false, isTaken: false },
+                { time: '9:30AM', isDisabled: false, isTaken: false },
+                { time: '10:00AM', isDisabled: false, isTaken: false },
+                { time: '10:30AM', isDisabled: false, isTaken: false },
+                { time: '11:00AM', isDisabled: false, isTaken: false },
+                { time: '11:30AM', isDisabled: false, isTaken: false }
+            ],
+
+            afternoon: [
+                { time: '12:00PM', isDisabled: false, isTaken: false },
+                { time: '12:30PM', isDisabled: false, isTaken: false },
+                { time: '1:00PM', isDisabled: false, isTaken: false },
+                { time: '2:00PM', isDisabled: false, isTaken: false },
+                { time: '2:30PM', isDisabled: false, isTaken: false },
+                { time: '3:00PM', isDisabled: false, isTaken: false },
+                { time: '3:30PM', isDisabled: false, isTaken: false },
+                { time: '4:00PM', isDisabled: false, isTaken: false },
+                { time: '4:30PM', isDisabled: false, isTaken: false },
+                { time: '5:00PM', isDisabled: false, isTaken: false },
+                { time: '5:30PM', isDisabled: false, isTaken: false },
+                { time: '6:00PM', isDisabled: false, isTaken: false }
+            ]
+        };
+
+        const morningTime = timeSlots.morning.map(slot => slot.time);
+        const afternoonTime = timeSlots.afternoon.map(slot => slot.time);
+
+
+        // ---- define each step as a function that returns HTML ----
+        const steps = {
+
+            //for the STEP 1 DATE
+            1: () => `
+                <h5>Select a Date</h5>
+                <div style="display:flex; gap:10px; flex-wrap:wrap" class="mt-3">
+                    ${next7Days.map(d => `
+                        <div class="card date-card p-3 text-center" 
+                            data-date="${d.full}"
+                            data-display="${d.display}"
+                            style="width:7.5rem; cursor:pointer; ${formData.date === d.full ? 'border:2px solid #0000b3; background:#f0f0ff;' : ''}">
+                            <div style="color:#94a6b8">${d.weekday}</div>
+                            <div style="font-size:20px; font-weight:bold">${d.day}</div>
+                            <div style="color:#94a6b8">${d.month}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `,
+
+
+            //for selecting a time
+
+
+
+            2: () => `
+
+                <div style='background-color:white; padding:20px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1);width:900px'>
+                    <h>Select a Timeslot</h5>
+                
+                    <p style="color:#94a6b8">Date: ${formData.display}</p>
+                    <div class="row">
+                         <div class="col-6">
+                            <p class="mt-3">From</p>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap" class="mt-2">
+                                <select class="form-control form-select" name="from_select_time" id="from_select_time">
+                                    <option>7:30AM</option>
+                                    <option>8:00AM</option>
+                                    <option>8:30AM</option>
+                                    <option>9:00AM</option>
+                                    <option>9:30AM</option>
+                                    <option>10:00AM</option>
+                                    <option>10:30AM</option>
+                                    <option>11:00AM</option>
+                                    <option>11:30AM</option>
+                                    <option>12:00PM</option>
+                                    <option>12:30PM</option>
+                                    <option>1:00PM</option>
+                                    <option>1:30PM</option>
+                                    <option>2:00PM</option>
+                                    <option>2:30PM</option>
+                                    <option>3:00PM</option>
+                                    <option>3:30PM</option>
+                                    <option>4:00PM</option>
+                                    <option>4:30PM</option>
+                                    <option>5:00PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <p class="mt-3">To:</p>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap" class="mt-2">
+                                <select class="form-control form-select" name="to_select_time" id="to_select_time">
+                                    <option>8:00AM</option>
+                                    <option>8:30AM</option>
+                                    <option>9:00AM</option>
+                                    <option>9:30AM</option>
+                                    <option>10:00AM</option>
+                                    <option>10:30AM</option>
+                                    <option>11:00AM</option>
+                                    <option>11:30AM</option>
+                                    <option>12:00PM</option>
+                                    <option>12:30PM</option>
+                                    <option>1:00PM</option>
+                                    <option>1:30PM</option>
+                                    <option>2:00PM</option>
+                                    <option>2:30PM</option>
+                                    <option>3:00PM</option>
+                                    <option>3:30PM</option>
+                                    <option>4:00PM</option>
+                                    <option>4:30PM</option>
+                                    <option>5:00PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                    </div>   
+  
+
+                </div>
+            `,
+
+            3: () => `
+                <h5>Select a Lab</h5>
+                <p style="color:#94a6b8">Date: ${formData.date} | Time: ${formData.time_from} - ${formData.time_to}</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap" class="mt-3">
+                    ${['Lab 1', 'Lab 2', 'Lab 3'].map(l => `
+                        <div class="card lab-card p-3 text-center"
+                            data-lab="${l}"
+                            style="width:7rem; cursor:pointer; ${formData.lab === l ? 'border:2px solid #0000b3; background:#f0f0ff;' : ''}">
+                            <div style="font-size:16px; font-weight:bold">${l}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `,
+
+            4: () => `
+                <h5>Select a Seat</h5>
+                <p style="color:#94a6b8">Date: ${formData.date} | Time: ${formData.time_from} - ${formData.time_to} | Lab: ${formData.lab}</p>
+                <!-- your seat layout here -->
+            `,
+
+            5: () => `
+                <h5>Confirm Reservation</h5>
+                <div class="card p-4 mt-3">
+                    <p><strong>Date:</strong> ${formData.date}</p>
+                    <p><strong>Time:</strong> | ${formData.time_from} - ${formData.time_to}</p>
+                    <p><strong>Lab:</strong>  ${formData.lab}</p>
+                    <p><strong>Seat:</strong> ${formData.seat}</p>
+                </div>
+            `
+        };
+
+        // ---- render the current step ----
+        function renderStep() {
+            document.getElementById('step-content').innerHTML = steps[currentStep]();
+            attachCardListeners(currentStep);
+            updateStepper();
+
+            // hide back on step 1
+            //document.getElementById('backBtn').style.display = currentStep === 1 ? 'none' : 'block';
+            // change continue to submit on last step
+            //document.getElementById('continueBtn').textContent = currentStep === 5 ? 'Submit' : 'Continue';
+        }
+
+
+        // ---- attach click listeners to cards after render ----
+        function attachCardListeners(xCurrentStep) {
+
+
+            if(xCurrentStep = 2){
+
+            }
+
+
+            document.querySelectorAll('.date-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    formData.date = card.dataset.date;
+                    formData.display  = card.dataset.display;
+                    renderStep(); // re-render to show highlight
+                });
+            });
+
+            document.querySelectorAll('.lab-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    formData.lab = card.dataset.lab;
+                    renderStep();
+                });
+            });
+        }
+
+        // ---- update the stepper highlight ----
+        function updateStepper() {
+            document.querySelectorAll('.step-circle').forEach((circle, i) => {
+                const stepNum = i + 1;
+
+                if (stepNum < currentStep) {
+                    // completed step — show checkmark
+                    circle.style.background = '#198754';  // green
+                    circle.style.color = 'white';
+                    circle.innerHTML = '✓';
+                } else if (stepNum === currentStep) {
+                    
+                    circle.className = 'step-circle';
+                    circle.style.background = '#0000b3';
+                    circle.style.color = 'white';
+                    circle.style.width = '32px';
+                    circle.style.height = '32px';
+                    circle.style.borderRadius = '50%';
+                    circle.style.display ='flex';
+                    circle.style.justifyContent = 'center';
+                    circle.style.alignItems = 'center';
+                    circle.innerHTML = stepNum;
+         
+                } else {
+                    // future step — show number, grey
+                    circle.style.background = '#f1f3f5';
+                    circle.style.color = '#6c757d';
+                    circle.innerHTML = stepNum;
+                }
+            });
+        }
+
+        // ---- continue button ----
+        document.getElementById('continueBtn').addEventListener('click', () => {
+
+            if (currentStep === 1 && !formData.date) return alert('Please select a date!');
+            if (currentStep === 2 && !formData.time) {
+
+                //remembers the from time
+                var from_select_time = $("#from_select_time").val();
+                var to_select_time = $("#to_select_time").val();
+
+                formData.time_from = from_select_time;
+                formData.time_to = to_select_time;
+            };
+            if (currentStep === 3 && !formData.lab)  return alert('Please select a lab!');
+            if (currentStep === 4 && !formData.seat) return alert('Please select a seat!');
+
+            if (currentStep === 5) {
+                // submit everything to your backend
+                fetch('/reserve/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                }).then(() => window.location.href = '/reserve/success');
+                return;
+            }
+
+            currentStep++;
+            renderStep();
+        });
+
+        // ---- back button ----
+        document.getElementById('backBtn').addEventListener('click', () => {
+            currentStep--;
+            renderStep();
+        });
+
+
+        // ---- pass next7Days from HBS into JS ----
+        const next7Days = {{{json next7Days}}};
+
+
+        // ---- start ----
+        renderStep();
+        // get all the date cards
+        const cards = document.querySelectorAll('.date-card');
+
+        //selecting and deselcting the card
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                // if already selected — remove highlight
+                if (card.classList.contains('selected')) {
+                    card.classList.remove('selected');
+                    card.style.border = '';
+                    card.style.backgroundColor = '';
+                } else {
+                    // remove highlight from all cards first
+                    cards.forEach(c => {
+                        c.classList.remove('selected');
+                        c.style.border = '';
+                        c.style.backgroundColor = '';
+                    });
+
+                    // highlight the clicked one
+                    card.classList.add('selected');
+                    card.style.border = '2px solid #0000b3';
+                    card.style.backgroundColor = '#f0f0ff';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
