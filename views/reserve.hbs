@@ -6,7 +6,14 @@
     <title>Document</title>
     <link rel="stylesheet" href="/css/bootstrap.min.css"> 
 
+    <style>
 
+    .selected_card{
+        border:2px solid #0000b3; 
+        background:#f0f0ff;
+    }
+
+    </style>
 
 </head>
 <body style="background-color:#f9fafb">
@@ -22,13 +29,10 @@
                 </span>
 
                 <br>
-               
                 <span style="font-size:400;font-weight:22px;color:#94a6b8">
                     Follow the steps below to book your lab seat.
                 </span>
-
                 <div>
-
                     <div class="d-flex align-items-center justify-content-start gap-0 mt-3">
                         <!-- Step 1 -->
                         <div class="d-flex align-items-center gap-2">
@@ -78,61 +82,23 @@
                         </div>
                     </div>
 
-                    {{!-- <div class="mt-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#0000b3" class="bi bi-calendar-week" viewBox="0 0 16 16">
-                            <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-5 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
-                            <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
-                        </svg>
+                    <!-- DATE DIV-->
+                    <div id="main_date_div" class="mt-3"></div>
 
-                        <span style="font-size:23px;margin-left:10px;padding-top:15px">
-                            Select a Date
-                        </span>
+                    <!-- TIME DIV -->
+                    <div id="main_time_div" class="mt-3"></div>
 
-                        <div>
-                            <div style="display:flex;justify-content:start;align-items:center" class="mt-3">
-                                {{#each next7Days}}
-                                    <div class="card me-3 date-card" style="width:7rem;cursor:pointer">
-                                        <div class="m-2" style='display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px'>
-                                            <div style="color:#94a6b8">{{this.weekday}}</div>
-                                            <div style="font-size:20px;font-weight:bold">{{this.day}}</div>
-                                            <div style="color:#94a6b8">{{this.month}}</div>
-                                        </div>
-                                    </div>
-                                {{/each}}
-                            </div>
+                    <!-- LAB DIV -->
+                    <div id="main_lab_div" class="mt-3"></div>
 
-                            <div style="width:100%;display:flex;flex-direction:row; margin-top:25px">
-                                <div>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
-                                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
-                                    </svg>
-                                    Back
-                                </div>
+                    <!-- SEATING ARRANGEMENT -->
+                    <div id="main_seating_div" class="mt-3"></div>
 
-                                <div style="margin-left:735px">
-                                    <button type='button' class='btn' style='background-color:#0000b3;color:white'>
-                                        Continue
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
+                    <!-- SEATING ARRANGEMENT -->
+                    <div id="main_confirmation_div" class="mt-3"></div>
+
 
                     <div id="step-content" class="mt-4"></div>
-
-                    <div style="display:flex; margin-top:25px;">
-                        <button type="button" id="backBtn" class="btn btn-outline-secondary">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
-                            </svg>
-                            <span style="margin-left: 10px'">
-                                Back
-                            </span>
-                            
-                        </button>
-                        <button type="button" id="continueBtn" class="btn" style="background-color:#0000b3;color:white;margin-left:725px">Continue</button>
-                    </div>
-
                 </div>
             </div>
            
@@ -146,82 +112,127 @@
 
   
        // all collected data
-        const formData = {
-            date: null,
-            time_from: null,
-            time_to: null,
-            lab:  null,
-            seat: null,
-            display:null
-        };
-
         let currentStep = 1;
+        const next7Days = {{{json next7Days}}};
+
+        function clickedClass(el, mainID){
+                $(el)
+                    .closest(`#${mainID}`)        // limit to that container
+                    .find(".date-card")             // find all cards inside
+                    .removeClass("selected_card");  // remove active from all
+                $(el).addClass("selected_card");  // activate clicked card
+        }
+    
 
 
-        var timeSlots = {
-            morning: [
-                { time: '7:30AM', isDisabled: false, isTaken: false },
-                { time: '8:00AM', isDisabled: false, isTaken: false },
-                { time: '8:30AM', isDisabled: false, isTaken: false },
-                { time: '9:00AM', isDisabled: false, isTaken: false },
-                { time: '9:30AM', isDisabled: false, isTaken: false },
-                { time: '10:00AM', isDisabled: false, isTaken: false },
-                { time: '10:30AM', isDisabled: false, isTaken: false },
-                { time: '11:00AM', isDisabled: false, isTaken: false },
-                { time: '11:30AM', isDisabled: false, isTaken: false }
-            ],
+        var selectedLabID;
+        // updating which lab was selected for the seating arrangement
+        $(document).on('click', '.lab-card', function (e) {
 
-            afternoon: [
-                { time: '12:00PM', isDisabled: false, isTaken: false },
-                { time: '12:30PM', isDisabled: false, isTaken: false },
-                { time: '1:00PM', isDisabled: false, isTaken: false },
-                { time: '2:00PM', isDisabled: false, isTaken: false },
-                { time: '2:30PM', isDisabled: false, isTaken: false },
-                { time: '3:00PM', isDisabled: false, isTaken: false },
-                { time: '3:30PM', isDisabled: false, isTaken: false },
-                { time: '4:00PM', isDisabled: false, isTaken: false },
-                { time: '4:30PM', isDisabled: false, isTaken: false },
-                { time: '5:00PM', isDisabled: false, isTaken: false },
-                { time: '5:30PM', isDisabled: false, isTaken: false },
-                { time: '6:00PM', isDisabled: false, isTaken: false }
-            ]
-        };
+            var selectedLabID = $(this).attr("data-labID");
 
-        const morningTime = timeSlots.morning.map(slot => slot.time);
-        const afternoonTime = timeSlots.afternoon.map(slot => slot.time);
+            $.get("/getLabs", function(data) {
+
+                var labsData = data;
+                var LabRows;
+                var LabColumns;
+                var selectedLab = labsData.filter((l) => (Number(l.LabID) == Number(selectedLabID)));
+
+                // getting the number of labs and rows
+                LabRows = selectedLab[0].LabRow;
+                LabColumns = selectedLab[0].LabColumn;
+
+                var html_seating = "<div>";
+                        html_seating += `<h5>Select a Seat</h5>`
+
+                    html_seating += `<div class='mt-3'>`
+                    for (let r = 1; r <= LabRows; r++) {
+                        html_seating += `<div class="seat-row">`;
+
+                        for (let c = 1; c <= LabColumns; c++) {
+
+                            html_seating += `
+                                <input type="checkbox"
+                                    class="seat-checkbox"
+                                    style='width:35px;height:30px;border-radius:5px;'
+                                    data-row="${r}"
+                                    data-col="${c}">
+                            `;
+                        }
+                        html_seating += `</div>`;
+                    }
+                    html_seating += `</div>`
+
+                html_seating += "</div>";
+
+                html_seating += "<div style='display:flex;flex-direction:row' class='mt-3'>";
+                                    html_seating += `
+                                        <div style='display:flex;flex-direction:row'>
+                                            <b>Taken</b> 
+                                            <div style='width:35px;height:30px;background-color:#ff9900;margin-left:10px;border-radius:5px'> 
+                                            </div>
+                                        </div>
+                                        <div style='display:flex;flex-direction:row;margin-left:5px'>
+                                            <b>Unavailable</b> 
+                                            <div style="width:35px; height:30px; background-color:#d3d3d3; border:1px solid #444; display:inline-block;margin-left:10px;border-radius:5px"></div>
+                                            </div>
+                                        </div>`;
+                html_seating += "</div>";
+
+                html_seating += `<div style="display:flex; margin-top:25px;">
+                    <button type="button" class="backBtn btn btn-outline-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                        </svg>
+                        <span style="margin-left: 10px'">
+                            Back
+                        </span>
+                    </button>
+                    <button type="button" class="continueBtn btn" style="background-color:#0000b3;color:white;margin-left:725px">Continue</button>
+                </div>`;
+
+                $("#main_seating_div").html(html_seating);
+                $("#main_seating_div").css('display', 'none');
+            });
+
+        });
 
 
-        // ---- define each step as a function that returns HTML ----
-        const steps = {
+        $(document).ready(function(){
 
-            //for the STEP 1 DATE
-            1: () => `
+            // initializing the views
+            $("#main_date_div").html(`
                 <h5>Select a Date</h5>
                 <div style="display:flex; gap:10px; flex-wrap:wrap" class="mt-3">
                     ${next7Days.map(d => `
                         <div class="card date-card p-3 text-center" 
                             data-date="${d.full}"
                             data-display="${d.display}"
-                            style="width:7.5rem; cursor:pointer; ${formData.date === d.full ? 'border:2px solid #0000b3; background:#f0f0ff;' : ''}">
+                            style="width:7.5rem; cursor:pointer;"
+                            onclick="clickedClass(this,'main_date_div')">
                             <div style="color:#94a6b8">${d.weekday}</div>
                             <div style="font-size:20px; font-weight:bold">${d.day}</div>
                             <div style="color:#94a6b8">${d.month}</div>
                         </div>
                     `).join('')}
                 </div>
-            `,
 
+                <div style="display:flex; margin-top:25px;">
+                    <button type="button" class="backBtn btn btn-outline-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                        </svg>
+                        <span style="margin-left: 10px'">
+                            Back
+                        </span>
+                    </button>
+                    <button type="button" class="continueBtn btn" style="background-color:#0000b3;color:white;margin-left:725px">Continue</button>
+                </div>
+            `);
 
-            //for selecting a time
-
-
-
-            2: () => `
-
+            $("#main_time_div").html(`
                 <div style='background-color:white; padding:20px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1);width:900px'>
                     <h>Select a Timeslot</h5>
-                
-                    <p style="color:#94a6b8">Date: ${formData.display}</p>
                     <div class="row">
                          <div class="col-6">
                             <p class="mt-3">From</p>
@@ -277,81 +288,77 @@
                                 </select>
                             </div>
                         </div>
-
-
                     </div>   
   
 
                 </div>
-            `,
 
-            3: () => `
+                <div style="display:flex; margin-top:25px;">
+                    <button type="button" class="backBtn btn btn-outline-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                        </svg>
+                        <span style="margin-left: 10px'">
+                            Back
+                        </span>
+                    </button>
+                    <button type="button" class="continueBtn btn" style="background-color:#0000b3;color:white;margin-left:725px" href="/getLabs">Continue</button>
+                </div>
+            `);
+            $("#main_time_div").css('display', 'none');
+
+
+            //THIS GETS THE DATA FOR AVAILABLE LABS
+            var labsData;
+
+            $.get("/getLabs", function(data) {
+                labsData = data;
+
+                //for the lab
+                $("#main_lab_div").html(`
                 <h5>Select a Lab</h5>
-                <p style="color:#94a6b8">Date: ${formData.date} | Time: ${formData.time_from} - ${formData.time_to}</p>
-                <div style="display:flex; gap:10px; flex-wrap:wrap" class="mt-3">
-                    ${['Lab 1', 'Lab 2', 'Lab 3'].map(l => `
-                        <div class="card lab-card p-3 text-center"
-                            data-lab="${l}"
-                            style="width:7rem; cursor:pointer; ${formData.lab === l ? 'border:2px solid #0000b3; background:#f0f0ff;' : ''}">
-                            <div style="font-size:16px; font-weight:bold">${l}</div>
-                        </div>
-                    `).join('')}
-                </div>
-            `,
+                    <div style="display:flex; gap:10px; flex-wrap:wrap" class="mt-3">
+                        ${labsData.map(l => `
+                            <div class="card p-3 date-card lab-card" style="cursor:pointer;display:flex;flex-direction:row" onclick="clickedClass(this,'main_lab_div')" data-labid="${l.LabID}" data-labname="${l.LabName}">
+                                <div stlye='display:flex;flex-direcion:column'>
+                                    <div class="text-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-pc-display-horizontal" viewBox="0 0 16 16">
+                                            <path d="M1.5 0A1.5 1.5 0 0 0 0 1.5v7A1.5 1.5 0 0 0 1.5 10H6v1H1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-5v-1h4.5A1.5 1.5 0 0 0 16 8.5v-7A1.5 1.5 0 0 0 14.5 0zm0 1h13a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-7a.5.5 0 0 1 .5-.5M12 12.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m2 0a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0M1.5 12h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1M1 14.25a.25.25 0 0 1 .25-.25h5.5a.25.25 0 1 1 0 .5h-5.5a.25.25 0 0 1-.25-.25"/>
+                                        </svg>
+                                    </div>
 
-            4: () => `
-                <h5>Select a Seat</h5>
-                <p style="color:#94a6b8">Date: ${formData.date} | Time: ${formData.time_from} - ${formData.time_to} | Lab: ${formData.lab}</p>
-                <!-- your seat layout here -->
-            `,
-
-            5: () => `
-                <h5>Confirm Reservation</h5>
-                <div class="card p-4 mt-3">
-                    <p><strong>Date:</strong> ${formData.date}</p>
-                    <p><strong>Time:</strong> | ${formData.time_from} - ${formData.time_to}</p>
-                    <p><strong>Lab:</strong>  ${formData.lab}</p>
-                    <p><strong>Seat:</strong> ${formData.seat}</p>
-                </div>
-            `
-        };
+                                    <div>
+                                        ${l.LabName}
+                                    </div>  
+                                </div>
+                                <div style="font-size:16px; font-weight:400">
+                                    ${l.LabLocation}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    
+                    <div style="display:flex; margin-top:25px;">
+                        <button type="button" class="backBtn btn btn-outline-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                            </svg>
+                            <span style="margin-left: 10px'">
+                                Back
+                            </span>
+                        </button>
+                        <button type="button" class="continueBtn btn" style="background-color:#0000b3;color:white;margin-left:725px">Continue</button>
+                    </div>
+                    
+                    `);
+                $("#main_lab_div").css('display', 'none');
+            });
+        });
 
         // ---- render the current step ----
         function renderStep() {
-            document.getElementById('step-content').innerHTML = steps[currentStep]();
-            attachCardListeners(currentStep);
             updateStepper();
-
-            // hide back on step 1
-            //document.getElementById('backBtn').style.display = currentStep === 1 ? 'none' : 'block';
-            // change continue to submit on last step
-            //document.getElementById('continueBtn').textContent = currentStep === 5 ? 'Submit' : 'Continue';
-        }
-
-
-        // ---- attach click listeners to cards after render ----
-        function attachCardListeners(xCurrentStep) {
-
-
-            if(xCurrentStep = 2){
-
-            }
-
-
-            document.querySelectorAll('.date-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    formData.date = card.dataset.date;
-                    formData.display  = card.dataset.display;
-                    renderStep(); // re-render to show highlight
-                });
-            });
-
-            document.querySelectorAll('.lab-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    formData.lab = card.dataset.lab;
-                    renderStep();
-                });
-            });
         }
 
         // ---- update the stepper highlight ----
@@ -386,72 +393,184 @@
             });
         }
 
-        // ---- continue button ----
-        document.getElementById('continueBtn').addEventListener('click', () => {
+        // --- back button
+        $(document).on('click', '.backBtn', function () {
 
-            if (currentStep === 1 && !formData.date) return alert('Please select a date!');
-            if (currentStep === 2 && !formData.time) {
-
-                //remembers the from time
-                var from_select_time = $("#from_select_time").val();
-                var to_select_time = $("#to_select_time").val();
-
-                formData.time_from = from_select_time;
-                formData.time_to = to_select_time;
+            if (currentStep === 2) {
+                $("#main_date_div").css("display","block");
+                $("#main_time_div").css("display","none");
             };
-            if (currentStep === 3 && !formData.lab)  return alert('Please select a lab!');
-            if (currentStep === 4 && !formData.seat) return alert('Please select a seat!');
+            
+            if (currentStep === 3) {
+                $("#main_time_div").css("display","block");
+                $("#main_lab_div").css("display","none");
+            };
+
+            if (currentStep === 4) {
+                $("#main_lab_div").css("display","block");
+                $("#main_seating_div").css("display","none");
+            };
 
             if (currentStep === 5) {
-                // submit everything to your backend
-                fetch('/reserve/submit', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData)
-                }).then(() => window.location.href = '/reserve/success');
-                return;
+                $("#main_seating_div").css("display","block");
+                $("#main_confirmation_div").css("display","none");
+            };
+
+            currentStep--;
+            renderStep();
+        });
+
+
+        //RESET AND GO BACK TO STEP 1
+        function resetConfirmation() {
+
+            $("#main_date_div").css("display","block");
+            $("#main_time_div").css("display","none");
+            $("#main_lab_div").css("display","none");
+            $("#main_seating_div").css("display","none");
+            $("#main_confirmation_div").css("display","none");
+
+            currentStep = 1;
+            updateStepper();
+
+            //removin the selected highlights
+            $(".selected_card").removeClass("selected_card");
+            $("#to_select_time").prop("selectedIndex", 0);
+            $("#from_select_time").prop("selectedIndex", 0);
+            $("#main_seating_div input[type='checkbox']").prop("checked", false);
+        };
+
+
+        //global 
+        var finalDate;
+        var time_from;
+        var time_to;
+        var labID;
+        var seats_save = [];
+
+        // ---- continue button ----
+        $(document).on('click', '.continueBtn', function () {
+
+            //if (currentStep === 1 && !formData.date) return alert('Please select a date!');
+            if (currentStep === 1) {
+                $("#main_date_div").css("display","none");
+                $("#main_time_div").css("display","block");
+            };
+
+            if (currentStep === 2) {
+                $("#main_time_div").css("display","none");
+                $("#main_lab_div").css("display","block");
+            }
+
+            if (currentStep === 3) {
+                $("#main_lab_div").css("display","none");
+                $("#main_seating_div").css("display","block");
+            }
+
+            if (currentStep === 4) {
+                $("#main_seating_div").css("display","none");
+
+                //need to gather all the data thats why the .html part is here
+                //GETTING THE VALUE FOR THE CONFIRMATION
+                confirm_date = $("#main_date_div").find(".selected_card").data("display");
+                //FOR SUBMITTING TO BACKEND DATE FORMAT
+                finalDate = $("#main_date_div").find(".selected_card").data("date");
+                time_from= $("#from_select_time").val();
+                time_to= $("#to_select_time").val();
+                var confirm_time = time_from + " - "+ time_to;
+
+                var confirm_lab  = $("#main_lab_div").find(".selected_card").data("labname");
+                labID = $("#main_lab_div").find(".selected_card").data("labid");
+
+                //FOR THE SEAT ARRAY
+                var seats_display = [];
+                var seats_counter = 0;
+                seats_save = [];
+                $("#main_seating_div input[type='checkbox']:checked").each(function() {
+                    var row = $(this).data("row");
+                    var col = $(this).data("col");
+                    seats_display.push("R" + row + " C" + col);
+                    seats_save.push({
+                        "row": row,
+                        "column": col   
+                    })
+                });
+
+                var result = seats_display.join(", ");
+
+                //OBJECT TO PASS TO AJAX ONCE SUBMIT IS PRESED
+                //for the confirmation of ALL the bpoking details
+                $("#main_confirmation_div").html(`
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#0052cc" class="bi bi-check2" viewBox="0 0 16 16">
+                        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/>
+                        </svg>
+                        <span style='font-weight:400;font-size:21px;padding-left:10px'>Confirm Your Reservation</span>
+                    </div>
+
+                    <div style='background-color:white;border-radius:15px;width:800px;padding:20px;margin-top:15px' class='shadow'>
+                        <div style='display:flex;flex-direction:row;justify-content:space-between;'>
+                            <div style='color:#999999;font-size:17px'>Date</div>
+                            <div style='font-size:17px'>${confirm_date}</div>
+                        </div>
+
+                        <div style='display:flex;flex-direction:row;justify-content:space-between' class='mt-1'>
+                            <div style='color:#999999'>Time</div>
+                            <div>${confirm_time}</div>
+                        </div>
+                        
+                        <div style='display:flex;flex-direction:row;justify-content:space-between' class='mt-1'>
+                            <div style='color:#999999'>Lab</div>
+                            <div>${confirm_lab}</div>
+                        </div>
+
+                        <div style='display:flex;flex-direction:row;justify-content:space-between' class='mt-1'>
+                            <div style='color:#999999'>Seat(s)</div>
+                            <div>${result}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display:flex; margin-top:25px;">
+                        <button type="button" class="backBtn btn btn-outline-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                            </svg>
+                            <span style="margin-left: 10px'">
+                                Back
+                            </span>
+                        </button>
+                        <button type="button" class="continueBtn submitReservationBtn  btn" style="background-color:#0000b3;color:white;margin-left:725px">Confirm Reservation</button>
+                    </div>
+                        `);
+                $("#main_confirmation_div").css('display', 'block');
+     
             }
 
             currentStep++;
             renderStep();
         });
 
-        // ---- back button ----
-        document.getElementById('backBtn').addEventListener('click', () => {
-            currentStep--;
-            renderStep();
-        });
 
-
-        // ---- pass next7Days from HBS into JS ----
-        const next7Days = {{{json next7Days}}};
-
-
-        // ---- start ----
-        renderStep();
-        // get all the date cards
-        const cards = document.querySelectorAll('.date-card');
-
-        //selecting and deselcting the card
-        cards.forEach(card => {
-            card.addEventListener('click', () => {
-                // if already selected — remove highlight
-                if (card.classList.contains('selected')) {
-                    card.classList.remove('selected');
-                    card.style.border = '';
-                    card.style.backgroundColor = '';
-                } else {
-                    // remove highlight from all cards first
-                    cards.forEach(c => {
-                        c.classList.remove('selected');
-                        c.style.border = '';
-                        c.style.backgroundColor = '';
-                    });
-
-                    // highlight the clicked one
-                    card.classList.add('selected');
-                    card.style.border = '2px solid #0000b3';
-                    card.style.backgroundColor = '#f0f0ff';
+        $(document).on("click", ".submitReservationBtn", function () {
+            var reservationData = {
+                date: finalDate,
+                time_from: time_from,
+                time_to: time_to,
+                seats_save: seats_save,
+                labID:labID,
+            };
+            
+            $.ajax({
+                url: "/submitReservation",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(reservationData),
+                success: function (response) {
+                    alert("Sucessfully Reserved");
+                    resetConfirmation();
+                },
+                error: function (xhr, status, error) {
+                    console.log(error);
                 }
             });
         });

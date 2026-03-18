@@ -146,7 +146,7 @@
 // })
 
 
-
+const mongoose = require('mongoose');
 const express = require('express');
 const session =  require('express-session');
 const cookieParser = require('cookie-parser');
@@ -154,6 +154,19 @@ const path = require('path');
 const {engine} = require('express-handlebars');
 
 const app = express();
+
+
+// getting the lab schema
+const Lab = require("./database/models/Lab");
+const User = require("./database/models/User");
+const LabReservation = require("./database/models/LabReservation");
+const ReservationSeat = require("./database/models/ReservationSeat");
+
+
+//connecting to database
+mongoose.connect("mongodb://127.0.0.1:27017/CCAPDEV_MCO_DB")
+
+
 
 // Seting up handlebar top part
 app.engine('hbs', engine({
@@ -221,9 +234,20 @@ app.get('/', (req, res) => {
 //this function gets the next seven days
 app.get('/reserve', (req, res) => {
     const next7Days = getNext7Days();
-
     res.render('reserve', { next7Days });
 })
+
+
+app.get("/getLabs", async (req, res) => {
+
+    try {
+        const labs = await Lab.find();
+        res.json(labs);
+    } catch (error) {
+        res.status(500).send(error);
+    }
+
+});
 
 //this function happens after the date is pressed like continue is pressed
 app.post('/reserve/date', (req, res) => {
@@ -233,3 +257,62 @@ app.post('/reserve/date', (req, res) => {
 });
 
 
+app.post("/submitReservation", async (req, res)=> {
+    const req_date = req.body.date;
+    const req_time_from = req.body.time_from;
+    const req_time_to = req.body.time_to;
+    const req_labID = req.body.labID;
+    const req_seats_save = req.body.seats_save;
+
+    // TESTING THE CONSOLE LOG
+    // console.log("DATE: "+date);
+    // console.log("TIME FROM: "+time_from);
+    // console.log("TIME TO: "+time_to);
+    // console.log("LABID:"+labID);
+    // console.log("SEATS ARRAY ",seats_save);
+
+    const req_userID = 1;
+
+    //gets the latest reservation then increments by 1
+    const latestReservationObj= await LabReservation.findOne().sort({ reservationSeatID: -1 });
+
+
+    let nextReservationSeatID = 1;
+    if (latestReservationObj) {
+        nextReservationSeatID = latestReservationObj.reservationSeatID + 1;
+    }
+
+    console.log("RETURNED" +latestReservationObj.reservationSeatID);
+    console.log("INCREMENTED BY 1" +nextReservationSeatID);
+
+
+    //insert into the student reservation
+    await LabReservation.create({
+        LabID: req_labID,
+        //CHANGE HERE TO SAVE THE ACTUAL STUDENT ID
+        userID: req_userID,
+        date: req_date,
+        timeFrom: req_time_from,
+        timeTo: req_time_to,
+        reservationSeatID: nextReservationSeatID,
+        isAnonymous: false
+    });
+
+
+    // inserts into the reservationseat
+    for (const s of req_seats_save) {
+        await ReservationSeat.create({
+            reservationSeatID: nextReservationSeatID,
+            SeatRow: s.row,
+            SeatColumn: s.column
+        });
+    }
+
+
+    return res.status(200).json({
+        success: true,
+        message: "Reservation saved"
+    });
+    
+
+});
